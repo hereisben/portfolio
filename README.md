@@ -1,47 +1,91 @@
-# Portfolio Website
+# Professional Portfolio
 
-This is my personal portfolio website.
+My personal portfolio website, presenting my background,
+software engineering projects, technical stack, and
+professional experience.
 
-The goal of this project is to present my background, projects, skills, and writing in a clean and modern way.  
-The design is inspired by modern developer portfolios with a dark theme, smooth animations, and clear structure.
+**Live website:** [hereisben.dev](https://www.hereisben.dev/)
 
----
+## Features
+
+- Responsive professional portfolio.
+- Featured projects and dedicated All Projects page.
+- Project demos and source code links.
+- Education and professional experience timeline.
+- Interactive technology visualization.
+- Contact form with client-side and server-side validation.
+- Email delivery through Resend.
+- Redis-backed contact form rate limiting.
+- Authenticated Redis health monitoring.
 
 ## Tech Stack
 
-- **Next.js** – React framework for routing, SEO, and performance
-- **React** – Component-based UI
-- **Tailwind CSS** – Styling and layout
-- **Framer Motion** – Animations and transitions
-- **shadcn/ui (Radix UI)** – Accessible UI components
-- **Lucide Icons** – Icons
-- **MDX** – Blog / journal content
-- **Vercel** – Deployment
+| Category | Technologies |
+| --- | --- |
+| Framework | Next.js, React |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Animation | Framer Motion |
+| Icons | Lucide React |
+| Email | Resend |
+| Data and Rate Limiting | Upstash Redis |
+| Deployment | Vercel |
 
----
+## Getting Started
 
-## Features (Planned)
+Install dependencies:
 
-- Hero section with introduction and call-to-action
-- About / Journey timeline
-- Featured projects
-- Skills and tools section
-- Blog / Journal using MDX
-- FAQ section
-- Contact form
-- Responsive design (desktop + mobile)
-- Smooth animations on scroll and hover
-
----
-
-## Project Structure (Planned)
-
-```txt
-src/
-├─ app/            # Next.js App Router
-├─ components/     # Reusable UI components
-├─ sections/       # Page sections (Hero, Projects, etc.)
-├─ content/        # MDX blog posts
-├─ lib/            # Utilities and helpers
-├─ styles/         # Global styles
+```bash
+npm ci
 ```
+
+Configure the required environment variables in
+a local `.env.local` file:
+
+```env
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CRON_SECRET=
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Validation
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Project Structure
+
+```text
+src/
+  app/          Next.js routes and API endpoints
+  components/   Reusable UI components
+  config/       Project data and contact validation
+  sections/     Portfolio page sections
+public/         Static assets
+```
+
+## Deployment
+
+The portfolio is deployed on Vercel, with a scheduled
+Redis health check and server-side contact integration.
+
+## Author
+
+**Ben Nguyen** — Software Engineer
+
+[GitHub](https://github.com/hereisben) |
+[LinkedIn](https://linkedin.com/in/here-is-ben) |
+[Portfolio](https://www.hereisben.dev/)
