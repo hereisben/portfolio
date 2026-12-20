@@ -53,7 +53,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     type: "Personal Project",
     description: "Personal portfolio website with responsive design, project showcases, and server-side contact integration.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-    source: "https://github.com/hereisben/porfolio",
+    source: "https://github.com/hereisben/portfolio",
     demo: "https://www.hereisben.dev/",
   },
 ];
