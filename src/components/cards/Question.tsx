@@ -18,7 +18,7 @@ export default function Question({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div id={`${id}`} className="border-b border-white/10">
+    <div id={`${id}`} className={`${classNames} border-b border-white/10`}>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full py-6 flex items-center justify-zb space-x-4 text-left"

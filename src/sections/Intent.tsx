@@ -1,28 +1,20 @@
-"use client";
-
-import AboutCard from "@/components/cards/IntentCard";
-import AboutContainer from "@/components/containers/IntentContainer";
-import useCanRunFramer from "@/components/hooks/useCanRunFramer";
-import { motion } from "framer-motion";
+import IntentCard from "@/components/cards/IntentCard";
+import IntentContainer from "@/components/containers/IntentContainer";
 
 export default function Intent() {
-  const canRunFramer = useCanRunFramer();
   return (
-    <motion.section
+    <section
       id="intent"
-      initial={canRunFramer ? { opacity: 0, x: 24 } : false}
-      whileInView={canRunFramer ? { opacity: 1, x: 0 } : undefined}
-      transition={
-        canRunFramer ? { duration: 0.55, ease: "easeOut" } : undefined
-      }
-      viewport={canRunFramer ? { amount: 0.2 } : undefined}
-      className="relative md:pt-16 pb-16 md:pt-20 overflow-hidden px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+      className="scroll-mt-28 bg-black px-6 py-16 md:py-20"
     >
-      <AboutContainer />
-      <div className="relative isolate">
-        <AboutCard />
-        <div className="absolute inset-0 bg-primary/20 blur-[80px] -z-10"></div>
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+        <IntentContainer />
+
+        <div className="relative isolate">
+          <div className="absolute inset-0 -z-10 bg-primary/10 blur-[80px]" />
+          <IntentCard />
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

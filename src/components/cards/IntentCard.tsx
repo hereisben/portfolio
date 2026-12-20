@@ -1,44 +1,58 @@
-"use client";
+import {
+  CheckCircle,
+  Target,
+  Users,
+  TrendingUp,
+} from "lucide-react";
 
-import { motion } from "framer-motion";
-import { CheckCircle, Target, TrendingUp } from "lucide-react";
 import KeyBadge from "../badges/KeyBadge";
 
 export default function IntentCard() {
   return (
-    <motion.div
-      whileHover={{ y: -10 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
-      className="bg-[#121212] border border-white/10 p-8 rounded-3xl relative shadow-2xl z-0"
-    >
-      <div className="flex gap-2 mb-6 border-b border-white/5 pb-4">
-        <div className="w-3 h-3 rounded-full bg-red-500"></div>
-        <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-        <div className="w-3 h-3 rounded-full bg-green-500"></div>
+    <div className="rounded-3xl border border-white/10 bg-[#121212] p-6 shadow-2xl md:p-8">
+      <div className="mb-6 flex items-center gap-2 border-b border-white/10 pb-4">
+        <div className="h-3 w-3 rounded-full bg-slate-400" />
+        <div className="h-3 w-3 rounded-full bg-sky-400" />
+        <div className="h-3 w-3 rounded-full bg-primary" />
+
+        <span className="ml-3 text-sm text-neutral-400">
+          Engineering Values
+        </span>
       </div>
+
       <div className="space-y-4">
         <KeyBadge
-          classNames="bg-blue-500/10"
-          icon={<Target />}
-          iconClassNames="bg-blue-500/10 text-blue-400"
-          label="Clear Expectations"
-          subLabel="I work best when goals and priorities are clear"
-        />
-        <KeyBadge
-          classNames="bg-purple-500/10"
-          icon={<TrendingUp />}
-          iconClassNames="bg-purple-500/10 text-purple-400"
-          label="Steady Progress"
-          subLabel="I prefer consistent improvement over rushing"
-        />
-        <KeyBadge
-          classNames="bg-primary/10"
+          classNames="bg-primary/5"
           icon={<CheckCircle />}
-          iconClassNames="bg-primary/20 text-primary"
-          label="Ownership Mindset"
-          subLabel="I take responsibility for what I build"
+          iconClassNames="bg-primary/10 text-primary"
+          label="Ownership"
+          subLabel="Taking responsibility for what I build."
+        />
+
+        <KeyBadge
+          classNames="bg-primary/5"
+          icon={<Target />}
+          iconClassNames="bg-primary/10 text-primary"
+          label="Problem Solving"
+          subLabel="Understanding problems before implementing solutions."
+        />
+
+        <KeyBadge
+          classNames="bg-primary/5"
+          icon={<Users />}
+          iconClassNames="bg-primary/10 text-primary"
+          label="Collaboration"
+          subLabel="Building better software through teamwork and feedback."
+        />
+
+        <KeyBadge
+          classNames="bg-primary/5"
+          icon={<TrendingUp />}
+          iconClassNames="bg-primary/10 text-primary"
+          label="Continuous Learning"
+          subLabel="Strengthening my skills through practical experience."
         />
       </div>
-    </motion.div>
+    </div>
   );
 }

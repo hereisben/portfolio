@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ben Nguyen | Portfolio",
-  description: "Yo, Im Ben, Full-Stack Developer",
+  title: "Ben Nguyen | Software Engineer",
+  description: "Ben Nguyen, Software Engineer focused on full-stack and backend development. Explore my projects, technical stack, and professional experience.",
 };
 
 export default function RootLayout({

@@ -5,20 +5,18 @@ import Focus from "@/sections/Focus";
 import Hero from "@/sections/Hero";
 import Intent from "@/sections/Intent";
 import Journey from "@/sections/Journey";
-import QnA from "@/sections/QnA";
 import Tech from "@/sections/Tech";
 
 export default function Home() {
   return (
-    <div className="min-h-screen font-sans bg-black overflow-hidden selection:bg-yellow-400 selection:text-black">
+    <div className="min-h-screen font-sans bg-black overflow-hidden selection:bg-primary selection:text-black">
       <NavBar />
       <main>
         <Hero />
-        <Intent />
         <Focus />
-        <Journey />
+        <Intent />
         <Tech />
-        <QnA />
+        <Journey />
         <Contact />
       </main>
       <Footer />

@@ -1,33 +1,45 @@
-import { ArrowRight, Eye } from "lucide-react";
-import MainBtn from "../buttons/MainBtn";
-import Desc from "../typo/Desc";
-import Heading2 from "../typo/Heading2";
+import { ArrowRight, Mail } from "lucide-react";
 
 export default function HeroContainer() {
   return (
-    <div className="w-full flex flex-col mx-auto items-center justify-center gap-2 max-w-2xl">
-      <Heading2>Ben Nguyen</Heading2>
-      <Desc classNames="text-center">
-        I am a Computer Science student focusing on full-stack development, and
-        I enjoy building web applications that are{" "}
-        <span className="text-primary">clear</span>,{" "}
-        <span className="text-primary">usable</span>, and designed for{" "}
-        <span className="text-primary">real users</span>.
-      </Desc>
-      <div className="flex flex-col md:flex-row justify-center items-center gap-4 py-8">
-        <MainBtn
+    <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
+      <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-neutral-300">
+        <span className="h-2 w-2 rounded-full bg-primary" />
+        Open to Opportunities
+      </div>
+
+      <p className="text-xl text-neutral-300">
+        Hi, I&apos;m Ben Nguyen.
+      </p>
+
+      <h1 className="text-5xl font-bold tracking-tight text-white md:text-7xl">
+        Software Engineer
+      </h1>
+
+      <p className="text-xl font-semibold text-primary md:text-2xl">
+        Full-Stack &amp; Backend Development
+      </p>
+
+      <p className="text-lg text-neutral-400">
+        From ideas to working software.
+      </p>
+
+      <div className="mt-4 flex flex-wrap justify-center gap-4 lg:justify-start">
+        <a
+          href="#focus"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-4 font-semibold text-black transition hover:bg-cyan-300"
+        >
+          View My Work
+          <ArrowRight size={20} />
+        </a>
+
+        <a
           href="#contact"
-          text="Start a Project"
-          icon={<ArrowRight />}
-          classNames="shadow-blue-500/25 hover:shadow-blue-500/40 hover:-translate-y-0.5 bg-primary text-black hover:bg-lime-400 shadow-[0_4px_20px_rgba(217,241,84,0.3)] hover:shadow-[0_4px_30px_rgba(217,241,84,0.5)]"
-        />
-        <MainBtn
-          target="_blank"
-          href="/resume.pdf"
-          text="View Resume"
-          icon={<Eye />}
-          classNames="font-semibold border border-2 hover:border-primary border-white/10 hover:bg-white/5 hover:text-amber-100 text-primary backdrop-blur-md"
-        />
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-4 font-semibold text-white transition hover:border-primary"
+        >
+          Get in Touch
+          <Mail size={20} />
+        </a>
       </div>
     </div>
   );

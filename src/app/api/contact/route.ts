@@ -2,6 +2,7 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { validateContactPayload } from "@/config/contact-validation";
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL!,
@@ -21,50 +22,63 @@ function getIp(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const ip = getIp(req);
+  const body: unknown = await req.json().catch(() => null);
+  const payload = validateContactPayload(body);
 
-  const { success, remaining, reset } = await rateLimit.limit(
-    `portfolio:contact:${ip}`,
-  );
+  if (!payload) {
+    return NextResponse.json(
+      { ok: false, error: "Invalid contact information" },
+      { status: 400 },
+    );
+  }
 
-  if (!success) {
-    const now = Date.now();
-    const retryAfterSec = Math.max(1, Math.ceil((reset - now) / 1000));
+  const { name, email, message, interest } = payload;
+
+  try {
+    const ip = getIp(req);
+
+    const { success, remaining, reset } = await rateLimit.limit(
+      `portfolio:contact:${ip}`,
+    );
+
+    if (!success) {
+      const now = Date.now();
+      const retryAfterSec = Math.max(1, Math.ceil((reset - now) / 1000));
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "Too many requests. Please try again later.",
+          reset,
+          retryAfterSec,
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(retryAfterSec),
+            "X-RateLimit-Remaining": String(remaining),
+            "X-RateLimit-Reset": String(reset),
+          },
+        },
+      );
+    }
+  } catch {
+    console.error("CONTACT RATE LIMIT UNAVAILABLE");
+
     return NextResponse.json(
       {
         ok: false,
-        error: "Too many requests. Please try again later.",
-        reset,
-        retryAfterSec,
+        error: "Contact service temporarily unavailable. Please try again later.",
       },
-      {
-        status: 429,
-        headers: {
-          "Retry-After": String(retryAfterSec),
-          "X-RateLimit-Remaining": String(remaining),
-          "X-RateLimit-Reset": String(reset),
-        },
-      },
+      { status: 503 },
     );
   }
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const body = await req.json();
-
-    const { name, email, message, interest } = body ?? {};
-
-    if (!name || !email || !message || !interest) {
-      return NextResponse.json(
-        { ok: false, error: "Missing fields" },
-        { status: 400 },
-      );
-    }
-
     const to = process.env.CONTACT_TO_EMAIL;
     if (!to) {
       return NextResponse.json(
-        { ok: false, error: "CONTACT_TO_EMAIL is missing in env" },
+        { ok: false, error: "Contact service unavailable" },
         { status: 500 },
       );
     }
@@ -78,15 +92,18 @@ export async function POST(req: NextRequest) {
     });
 
     if (error) {
-      console.log("RESEND ERROR:", error);
-      return NextResponse.json({ ok: false, error }, { status: 500 });
+      console.error("CONTACT EMAIL DELIVERY FAILED");
+      return NextResponse.json(
+        { ok: false, error: "Unable to send message. Please try again later." },
+        { status: 502 },
+      );
     }
 
     return NextResponse.json({ ok: true, data }, { status: 200 });
-  } catch (err) {
-    console.log("CONTACT API CRASH:", err);
+  } catch {
+    console.error("CONTACT API ERROR");
     return NextResponse.json(
-      { ok: false, error: "Bad Request" },
+      { ok: false, error: "Unable to send message. Please try again later." },
       { status: 500 },
     );
   }

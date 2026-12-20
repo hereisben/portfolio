@@ -1,41 +1,74 @@
 import ContactContainer from "@/components/containers/ContactContainer";
-import Desc from "@/components/typo/Desc";
-import Heading2 from "@/components/typo/Heading2";
-import Link from "next/link";
+import { Mail, Phone } from "lucide-react";
+
+const contacts = [
+  {
+    label: "Email",
+    value: "hi.imben.nguyen@gmail.com",
+    href: "mailto:hi.imben.nguyen@gmail.com",
+    icon: Mail,
+  },
+  {
+    label: "Vietnam",
+    value: "+84 976 309 431",
+    href: "tel:+84976309431",
+    icon: Phone,
+  },
+  {
+    label: "United States",
+    value: "+1 650 669 7328",
+    href: "tel:+16506697328",
+    icon: Phone,
+  },
+];
 
 export default function Contact() {
   return (
-    <section id="contact" className="w-full">
-      <div className="grid grid-cols-1 lg:grid-cols-2 px-4 md:p-10 pb-16 pt-16 gap-8">
-        <div className="w-full">
-          <Heading2>
-            <p>Got a Project?</p>{" "}
-            <span className="text-primary">Lets Talk!</span>
-          </Heading2>
-          <div className="flex flex-col gap-2 w-full ">
-            <Link
-              className="max-w-max"
-              href={"mailto:hi.imben.nguyen@gmail.com"}
-            >
-              <Desc classNames="text-white/80 hover:text-primary transition-color duration-300 ease">
-                hi.imben.nguyen@gmail.com
-              </Desc>
-            </Link>
-            <Link className="max-w-max" href={"tel:#16692008543"}>
-              <Desc classNames="text-white/80 hover:text-primary transition-color duration-300 ease">
-                +1 669 200 8543
-              </Desc>
-            </Link>
-            <Link className="max-w-max" href={"tel:+84346182583"}>
-              <Desc classNames="text-white/80 hover:text-primary transition-color duration-300 ease">
-                +84 976 309 431
-              </Desc>
-            </Link>
+    <section
+      id="contact"
+      className="scroll-mt-28 bg-black px-6 py-16 md:py-20"
+    >
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
+        <div>
+          <h2 className="text-4xl font-bold leading-tight text-white md:text-5xl">
+            Let&apos;s Build Something{" "}
+            <span className="text-primary">Together.</span>
+          </h2>
+
+          <p className="mt-5 max-w-lg leading-relaxed text-neutral-300">
+            I&apos;m open to software engineering opportunities, meaningful
+            projects, and professional connections. Feel free to reach out.
+          </p>
+
+          <div className="mt-8 space-y-4">
+            {contacts.map((contact) => {
+              const Icon = contact.icon;
+
+              return (
+                <a
+                  key={contact.label}
+                  href={contact.href}
+                  className="group flex items-center gap-4"
+                >
+                  <div className="rounded-xl border border-primary/20 bg-primary/10 p-3 text-primary">
+                    <Icon size={20} />
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-medium text-neutral-400">
+                      {contact.label}
+                    </p>
+                    <p className="text-sm font-semibold text-white transition-colors group-hover:text-primary md:text-base">
+                      {contact.value}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
-        <div className="">
-          <ContactContainer />
-        </div>
+
+        <ContactContainer />
       </div>
     </section>
   );

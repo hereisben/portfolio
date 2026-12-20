@@ -1,40 +1,36 @@
-import { motion, type MotionProps } from "framer-motion";
-import { Calendar, Milestone } from "lucide-react";
-import useCanRunFramer from "../hooks/useCanRunFramer";
+import { Calendar } from "lucide-react";
 
 export default function JourneyCard({
-  classNames = "",
-  motionProps,
-  timeRange = "Unknown",
+  timeRange,
   label,
   subLabel,
   desc,
 }: {
-  classNames?: string;
-  motionProps?: MotionProps;
   timeRange: string;
   label: string;
   subLabel: string;
   desc: string;
 }) {
-  const canRunFramer = useCanRunFramer();
   return (
-    <motion.div
-      {...(canRunFramer ? motionProps : {})}
-      className={`max-w-sm p-6 rounded-2xl border border-white/5 bg-[#121212] hover:border-primary/30 transition-colors group ${classNames}`}
-    >
-      <span className="inline-flex items-center gap-2 text-primary text-xs font-mono mb-2 border border-primary/20 px-2 py-1 rounded">
-        <Calendar />
+    <article className="rounded-2xl border border-white/10 bg-[#121212] p-6 transition-colors hover:border-primary/30 md:p-8">
+      <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+        <Calendar size={17} />
         {timeRange}
       </span>
-      <h3 className="text-xl font-bold text-white mb-1 group-hover:text-primary transition-colors font-display">
+
+      <h3 className="mt-3 text-xl font-bold text-white md:text-2xl">
         {label}
       </h3>
-      <div className="flex items-center gap-2 text-sm text-neutral-400 md:justify-start">
-        <Milestone />
-        {subLabel}
-      </div>
-      <p className="text-sm text-neutral-500 leading-relaxed">{desc}</p>
-    </motion.div>
+
+      {subLabel && (
+        <p className="mt-1 font-medium text-neutral-300">
+          {subLabel}
+        </p>
+      )}
+
+      <p className="mt-4 leading-relaxed text-neutral-300">
+        {desc}
+      </p>
+    </article>
   );
 }

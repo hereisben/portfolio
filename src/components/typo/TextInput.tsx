@@ -29,7 +29,8 @@ export default function TextInput({
       type={type}
       required={required}
       placeholder={`${placeHolder}`}
-      className={`${classNames} relative w-full bg-transparent border-b border-white/20 py-4 text-white focus:border-primary focus:outline-none transition-colors placeholder:text-neutral-600`}
+      aria-label={placeHolder}
+      className={`${classNames} relative w-full bg-transparent border-b border-white/20 py-4 text-white focus:border-primary focus:outline-none transition-colors placeholder:text-neutral-400`}
       value={value}
       pattern={pattern}
       disabled={!!isSubmitting}

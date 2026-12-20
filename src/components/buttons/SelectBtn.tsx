@@ -11,6 +11,8 @@ export default function SelectBtn({
 }) {
   return (
     <button
+      type="button"
+      aria-pressed={isSelected}
       onClick={() => onClick()}
       className={`${classNames} px-4 py-2 rounded-lg border text-sm transition-all duration-300 ease border-white/10 font-semibold ${
         isSelected

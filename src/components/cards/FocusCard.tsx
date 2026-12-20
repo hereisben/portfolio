@@ -27,7 +27,7 @@ export default function FocusCard({
       transition={
         canUseFramer ? { duration: 0.25, ease: "easeOut" } : undefined
       }
-      className="group relative border border-white/10 bg-[#121212] overflow-hidden rounded-3xl p-4 group-hover:shadow-[0_0_0_1px_rgba(132,204,22,0.4)]"
+      className="group relative border border-white/10 bg-[#121212] overflow-hidden rounded-3xl p-4 group-hover:shadow-[0_0_0_1px_rgba(34,211,238,0.4)]"
     >
       <Link href={href}>
         <div className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition duration-300 group-hover:opacity-100 bg-gradient-to-br from-primary/20 via-transparent to-primary/10 "></div>

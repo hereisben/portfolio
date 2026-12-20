@@ -1,14 +1,20 @@
 "use client";
 
-import Desc from "@/components/typo/Desc";
-import Heading2 from "@/components/typo/Heading2";
+import {
+  Code,
+  Layout,
+  Server,
+  Database,
+  Wrench,
+  Cloud,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type TechItem = {
   id: string;
   label: string;
   size: "xl" | "lg" | "md" | "sm";
-  tone?: "lime" | "green" | "purple" | "teal" | "blue";
+  tone?: "cyan" | "ice" | "silver" | "sky" | "blue";
   x: number;
   y: number;
 };
@@ -41,33 +47,33 @@ function bubbleClass(tone: NonNullable<TechItem["tone"]>) {
   const base =
     "absolute grid text-[6px] min-[376px]:text-lg lg:text-xl place-items-center rounded-full text-center transition-[transform,box-shadow] duration-300 [@media(hover:none)]:transition-none will-change-transform text-neutral-800 overflow-hidden [@media(hover:none)]:shadow-none ";
 
-  if (tone === "lime")
+  if (tone === "cyan")
     return (
       base +
-      ` bg-primary/90 shadow-[0_0_80px_rgba(217,241,84,0.4)] hover:shadow-[0_0_80px_rgba(217,241,84,0.6)]`
+      ` bg-primary/90 shadow-[0_0_80px_rgba(34,211,238,0.4)] hover:shadow-[0_0_80px_rgba(34,211,238,0.6)]`
     );
 
-  if (tone === "green")
+  if (tone === "ice")
     return (
       base +
-      " bg-green-500/90 hover:shadow-[0_0_50px_rgba(34,197,94,0.6)] shadow-[0_0_50px_rgba(34,197,94,0.3)]"
+      " bg-sky-200/90 hover:shadow-[0_0_50px_rgba(186,230,253,0.6)] shadow-[0_0_50px_rgba(186,230,253,0.3)]"
     );
 
-  if (tone === "purple")
+  if (tone === "silver")
     return (
       base +
-      " bg-purple-400/90 shadow-[0_0_60px_rgba(255,255,255,0.4)] hover:shadow-[0_0_60px_rgba(255,255,255,0.8)]"
+      " bg-slate-300/90 shadow-[0_0_60px_rgba(255,255,255,0.4)] hover:shadow-[0_0_60px_rgba(255,255,255,0.8)]"
     );
 
-  if (tone === "teal")
+  if (tone === "sky")
     return (
       base +
-      " bg-teal-400/90 shadow-[0_0_40px_rgba(59,130,246,0.3)] hover:shadow-[0_0_40px_rgba(59,130,246,0.6)]"
+      " bg-sky-400/90 shadow-[0_0_40px_rgba(59,130,246,0.3)] hover:shadow-[0_0_40px_rgba(59,130,246,0.6)]"
     );
 
   return (
     base +
-    " bg-blue-500/90 shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]"
+    " bg-blue-400/90 shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]"
   );
 }
 
@@ -75,6 +81,95 @@ function hash01(n: number) {
   const x = Math.sin(n) * 10000;
   return x - Math.floor(x);
 }
+
+const TECH_GROUPS = [
+  {
+    label: "Languages",
+    icon: Code,
+    technologies: ["JavaScript", "TypeScript", "Python", "Java", "SQL"],
+  },
+  {
+    label: "Frontend",
+    icon: Layout,
+    technologies: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS", "Vite"],
+  },
+  {
+    label: "Backend",
+    icon: Server,
+    technologies: ["Node.js", "Express", "Flask", "BullMQ"],
+  },
+  {
+    label: "Databases & Caching",
+    icon: Database,
+    technologies: ["PostgreSQL", "MongoDB", "Redis"],
+  },
+  {
+    label: "Development Tools",
+    icon: Wrench,
+    technologies: ["Git", "GitHub", "Docker", "Postman"],
+  },
+  {
+    label: "Cloud & Deployment",
+    icon: Cloud,
+    technologies: ["AWS S3", "Vercel", "Railway", "Render"],
+  },
+];
+
+const seed: TechItem[] = [
+  // 🔥 CORE
+  { id: "ts", label: "TypeScript", size: "xl", tone: "sky", x: 82, y: 20 },
+  { id: "react", label: "React", size: "lg", tone: "sky", x: 20, y: 40 },
+  { id: "node", label: "Node.js", size: "lg", tone: "sky", x: 30, y: 70 },
+
+  // ⚡ FRONTEND
+  { id: "next", label: "Next.js", size: "md", tone: "cyan", x: 40, y: 15 },
+  {
+    id: "tailwind",
+    label: "Tailwind CSS",
+    size: "sm",
+    tone: "cyan",
+    x: 78,
+    y: 40,
+  },
+  {
+    id: "javascript",
+    label: "JavaScript",
+    size: "sm",
+    tone: "cyan",
+    x: 68,
+    y: 45,
+  },
+
+  // 🧠 BACKEND
+  { id: "express", label: "Express", size: "md", tone: "blue", x: 35, y: 85 },
+  {
+    id: "postgres",
+    label: "PostgreSQL",
+    size: "md",
+    tone: "blue",
+    x: 60,
+    y: 25,
+  },
+  { id: "mongodb", label: "MongoDB", size: "sm", tone: "blue", x: 70, y: 10 },
+
+  // ⚙️ INFRA
+  { id: "redis", label: "Redis", size: "md", tone: "silver", x: 55, y: 60 },
+  { id: "bullmq", label: "BullMQ", size: "sm", tone: "silver", x: 65, y: 75 },
+  { id: "docker", label: "Docker", size: "sm", tone: "silver", x: 50, y: 80 },
+
+  // CLOUD
+  { id: "aws", label: "AWS S3", size: "sm", tone: "ice", x: 75, y: 55 },
+
+  // UI / MOTION
+  {
+    id: "vercel",
+    label: "Vercel",
+    size: "sm",
+    tone: "silver",
+    x: 80,
+    y: 70,
+  },
+];
 
 export default function Tech() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -85,63 +180,11 @@ export default function Tech() {
 
   const bubbleElsRef = useRef<Record<string, HTMLDivElement | null>>({});
 
-  const seed: TechItem[] = [
-    // 🔥 CORE
-    { id: "ts", label: "TypeScript", size: "xl", tone: "teal", x: 82, y: 20 },
-    { id: "react", label: "React", size: "lg", tone: "teal", x: 20, y: 40 },
-    { id: "node", label: "Node.js", size: "lg", tone: "teal", x: 30, y: 70 },
-
-    // ⚡ FRONTEND
-    { id: "next", label: "Next.js", size: "md", tone: "lime", x: 40, y: 15 },
-    {
-      id: "tailwind",
-      label: "Tailwind",
-      size: "sm",
-      tone: "lime",
-      x: 78,
-      y: 40,
-    },
-    {
-      id: "shadcn",
-      label: "shadcn/ui",
-      size: "sm",
-      tone: "lime",
-      x: 68,
-      y: 45,
-    },
-
-    // 🧠 BACKEND
-    { id: "express", label: "Express", size: "md", tone: "blue", x: 35, y: 85 },
-    {
-      id: "postgres",
-      label: "PostgreSQL",
-      size: "md",
-      tone: "blue",
-      x: 60,
-      y: 25,
-    },
-    { id: "mysql", label: "MySQL", size: "sm", tone: "blue", x: 70, y: 10 },
-
-    // ⚙️ INFRA
-    { id: "redis", label: "Redis", size: "md", tone: "purple", x: 55, y: 60 },
-    { id: "bullmq", label: "BullMQ", size: "sm", tone: "purple", x: 65, y: 75 },
-    { id: "docker", label: "Docker", size: "sm", tone: "purple", x: 50, y: 80 },
-
-    // CLOUD
-    { id: "aws", label: "AWS S3", size: "sm", tone: "green", x: 75, y: 55 },
-
-    // UI / MOTION
-    {
-      id: "framer",
-      label: "Framer Motion",
-      size: "sm",
-      tone: "purple",
-      x: 80,
-      y: 70,
-    },
-  ];
-
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const el = containerRef.current;
     if (!el) return;
 
@@ -175,6 +218,10 @@ export default function Tech() {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const el = containerRef.current;
     if (!el) return;
 
@@ -295,18 +342,55 @@ export default function Tech() {
   }, []);
 
   return (
-    <section className="w-full pt-16 pb-16 px-8">
-      <div className="mx-auto">
-        <div className="flex flex-col mx-auto">
-          <Heading2>Tech I Build With</Heading2>
-          <Desc>Tools I use often in real projects.</Desc>
+    <section id="tech" className="scroll-mt-28 bg-black px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12">
+          <h2 className="text-4xl font-bold text-white md:text-5xl">
+            Technical <span className="text-primary">Stack</span>
+          </h2>
+          <p className="mt-4 text-neutral-300">
+            Technologies and tools I&apos;ve worked with across my projects.
+          </p>
         </div>
+
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {TECH_GROUPS.map((group) => {
+            const Icon = group.icon;
+
+            return (
+              <article
+                key={group.label}
+                className="rounded-2xl border border-white/10 bg-[#121212] p-6"
+              >
+                <div className="mb-5 flex items-center gap-3">
+                  <Icon className="text-primary" size={24} />
+                  <h3 className="text-lg font-semibold text-white">
+                    {group.label}
+                  </h3>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {group.technologies.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-neutral-300"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+      </div>
 
         <div
           ref={containerRef}
-          className="mt-12 relative h-[50vh] w-full rounded-3xl"
+          aria-hidden="true"
+          className="relative mt-12 h-[50vh] w-full rounded-3xl motion-reduce:hidden"
         >
-          <div className="pointer-events-none absolute left-0 top-10 h-px w-full " />
 
           {bubbles.map((b) => {
             const d = b.r * 2;
@@ -331,7 +415,6 @@ export default function Tech() {
             );
           })}
         </div>
-      </div>
     </section>
   );
 }

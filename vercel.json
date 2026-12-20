@@ -1,0 +1,10 @@
+{
+  "schedules": {
+    "redis-health-check": {
+      "path": "/api/health/redis",
+      "requestMethod": "GET",
+      "schedule": "0 2 * * *",
+      "timezone": "UTC"
+    }
+  }
+}

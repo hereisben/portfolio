@@ -1,67 +1,39 @@
-"use client";
-
-import { easeOut } from "framer-motion";
-import Dot from "../badges/Dot";
 import JourneyCard from "../cards/JourneyCard";
+
+const milestones = [
+  {
+    timeRange: "December 2026",
+    label: "B.S. in Computer Science",
+    subLabel: "San José State University",
+    desc: "Developed a foundation in software engineering, databases, operating systems, computer science, and practical application development.",
+  },
+  {
+    timeRange: "January 2026 – April 2026",
+    label: "Software Engineering Intern",
+    subLabel: "IDX Exchange",
+    desc: "Worked on a full-stack property search application, including frontend development, backend APIs, database integration, testing, and deployment.",
+  },
+  {
+    timeRange: "May 2024",
+    label: "Associate Degree for Transfer",
+    subLabel: "Evergreen Valley College",
+    desc: "Academic foundation in mathematics, programming, analytical thinking, and computer science.",
+  },
+];
 
 export default function JourneyCardContainer() {
   return (
-    <div className={`relative mx-auto flex flex-col gap-8 pl-10 md:pl-0`}>
-      <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-primary via-primary/50 to-transparent shadow-[0_0_10px_#D9F154]"></div>
-      <div className="relative md:-translate-x-1/2">
-        <Dot classNames="md:-right-2 -left-12 md:left-auto" />
-        <JourneyCard
-          classNames=""
-          motionProps={{
-            initial: { opacity: 0, x: -24 },
-            whileInView: { opacity: 1, x: 0 },
-            whileHover: { x: -10 },
-            viewport: { amount: 0.5 },
-            transition: { duration: 0.55, ease: easeOut },
-          }}
-          timeRange="Jan 2026 - Apr 2026"
-          label="
-  Software Engineering Intern"
-          subLabel="IDX Exchange"
-          desc="Working as a software engineering intern, contributing to real-world features, improving production code, and strengthening full-stack and frontend development skills in a team environment."
-        />
-      </div>
-      <div className="relative md:translate-x-1/2">
-        <Dot classNames="md:-left-2 -left-12" />
-        <JourneyCard
-          motionProps={{
-            initial: { opacity: 0, x: 24 },
-            whileInView: { opacity: 1, x: 0 },
-            whileHover: { x: 10 },
-            viewport: { amount: 0.5 },
-            transition: { duration: 0.55, ease: easeOut },
-          }}
-          classNames="md:ml-5"
-          timeRange="Aug 2024 - Dec 2026"
-          label="Bachelor of Science in Computer Science"
-          subLabel="San José State University"
-          desc="Focused on building strong fundamentals in data structures, software design, and full-stack web development. Worked on real projects while balancing school and personal engineering work."
-        />
-      </div>
-      <div className="relative md:-translate-x-1/2">
-        <Dot classNames="md:-right-2 -left-12 md:left-auto" />
-        <JourneyCard
-          classNames=""
-          motionProps={{
-            initial: { opacity: 0, x: -24 },
-            whileInView: { opacity: 1, x: 0 },
-            whileHover: { x: -10 },
-            viewport: { amount: 0.5 },
-            transition: { duration: 0.55, ease: easeOut },
-          }}
-          timeRange="Jun 2022 - May 2024"
-          label="
-  Associate of Science in Computer Science"
-          subLabel="Evergreen Valley College"
-          desc="Built a solid foundation in programming, problem solving, and computer science fundamentals.
-  This is where I confirmed that I wanted to pursue software engineering seriously."
-        />
-      </div>
-    </div>
+    <ol className="relative ml-2 space-y-6 border-l border-primary/40 pl-7">
+      {milestones.map((milestone) => (
+        <li key={milestone.label} className="relative">
+          <span
+            aria-hidden="true"
+            className="absolute -left-[35px] top-8 h-3.5 w-3.5 rounded-full border-2 border-primary bg-black shadow-[0_0_12px_rgba(34,211,238,0.4)]"
+          />
+
+          <JourneyCard {...milestone} />
+        </li>
+      ))}
+    </ol>
   );
 }
